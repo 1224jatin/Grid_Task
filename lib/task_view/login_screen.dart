@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../task_vm/task_vm.dart';
+import 'Show_TaskScreen.dart';
+import 'navigation_barScreen.dart';
 
 class LoginScreen extends StatefulWidget{
   @override
   State<StatefulWidget> createState() => _LoginScreen();
 }
 class _LoginScreen extends State<LoginScreen>{
-  late final vm = Provider.of<TaskVm>(context);
-  String id = "techcadd";
-  int pass = 991;
+  String id = "ts";
+  int pass = 9 ;
   TextEditingController idController = TextEditingController();
   TextEditingController passController = TextEditingController();
   final Formkey = GlobalKey<FormState>();
@@ -64,7 +65,8 @@ class _LoginScreen extends State<LoginScreen>{
              ),
              ElevatedButton(onPressed: (){
                if (idController.text == id && int.tryParse(passController.text) == pass ){
-                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text(" id pass is matched ")));
+                 Navigator.pushReplacement(context,
+                     MaterialPageRoute(builder: (context)=>NavigationBarScreen()));
                }else {
                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text("id pass is not matched ")));
                }

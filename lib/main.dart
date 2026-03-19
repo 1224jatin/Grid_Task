@@ -1,12 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
 import 'package:task_grid/task_view/login_screen.dart';
+import 'package:task_grid/task_view/navigation_barScreen.dart';
+import 'package:task_grid/task_vm/task_vm.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  await Hive.openBox("Tasks");
+  await Hive.openBox("Sports Tasks");
+  await Hive.openBox("office Tasks");
+  await Hive.openBox("HouseHold Tasks");
+  await Hive.openBox("Other Tasks");
+  runApp(
+      ChangeNotifierProvider(
+
+        create: (context)=> TaskVm(),
+        child: const MyApp(),
+
+      )
+  );
+
 }
 
 class MyApp extends StatelessWidget {
